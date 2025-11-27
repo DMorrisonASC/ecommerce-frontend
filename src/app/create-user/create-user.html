@@ -1,0 +1,29 @@
+<div class="create-user-container">
+  <h2>Create New User</h2>
+
+  <form (ngSubmit)="onCreateUser()" #createForm="ngForm" class="create-user-form">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" [(ngModel)]="newUser.name" name="name" placeholder="Enter full name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" [(ngModel)]="newUser.email" name="email" placeholder="Enter email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" [(ngModel)]="newUser.password" name="password" placeholder="Enter password" required>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!createForm.valid" class="submit-btn">
+        Create User
+      </button>
+      <button type="button" (click)="navigateToManageUsers()" class="secondary-btn">
+        View All Users
+      </button>
+    </div>
+  </form>
+</div>

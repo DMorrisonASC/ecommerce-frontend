@@ -1,0 +1,70 @@
+<div class="users-container">
+  <div class="page-header">
+    <h2>Manage Users</h2>
+    <button (click)="navigateToCreateUser()" class="create-btn">
+      + Create New User
+    </button>
+  </div>
+
+  <!-- Sort Controls -->
+  <div class="sort-section">
+    <label>Sort by:</label>
+    <select [value]="sortField" (change)="onSortChange($event)">
+      <option value="">None</option>
+      <option value="name">Name</option>
+      <option value="email">Email</option>
+    </select>
+  </div>
+
+  <!-- Users List -->
+  <div class="users-list">
+    @if (users$ | async; as users) {
+      <h3>Users ({{ users.length }} found)</h3>
+
+      @if (users.length === 0) {
+        <div class="no-users">
+          <p>No users found</p>
+          <button (click)="navigateToCreateUser()" class="secondary-btn">
+            Create First User
+          </button>
+        </div>
+      } @else {
+        @for (user of users; track user.id) {
+          <div class="user-card">
+            <div class="user-info">
+              <strong>{{ user.name }}</strong>
+              <span>{{ user.email }}</span>
+            </div>
+            <div class="user-actions">
+              <button (click)="onSelectUser(user)">Edit</button>
+              <button (click)="onDeleteUser(user.id!)" class="delete-btn">Delete</button>
+            </div>
+          </div>
+        }
+      }
+    } @else {
+      <div class="loading">
+        <p>Loading users...</p>
+      </div>
+    }
+  </div>
+
+  <!-- Edit User Modal -->
+  @if (selectedUser) {
+    <div class="modal-overlay">
+      <div class="modal">
+        <h3>Edit User</h3>
+        <form (ngSubmit)="onUpdateUser()" #editForm="ngForm">
+          <div class="form-group">
+            <input type="text" [(ngModel)]="selectedUser.name" name="editName" placeholder="Name" required>
+            <input type="email" [(ngModel)]="selectedUser.email" name="editEmail" placeholder="Email" required>
+          </div>
+          <div class="modal-actions">
+            <button type="submit">Update</button>
+            <button type="button" (click)="selectedUser = null">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

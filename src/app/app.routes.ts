@@ -1,10 +1,15 @@
 import { Routes } from '@angular/router';
-import { UsersComponent } from './users/users';
-import { CreateUserComponent } from './create-user/create-user';
+import { Login } from './components/login/login';
+import { Dashboard } from './components/dashboard/dashboard';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/manage-users', pathMatch: 'full' },
-  { path: 'create-user', component: CreateUserComponent },
-  { path: 'manage-users', component: UsersComponent },
-  { path: '**', redirectTo: '/manage-users' }
+  { path: 'login', component: Login },
+  {
+    path: 'dashboard',
+    component: Dashboard,
+    canActivate: [authGuard]
+  },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '**', redirectTo: '/dashboard' }
 ];
